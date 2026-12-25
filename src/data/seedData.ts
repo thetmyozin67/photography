@@ -68,7 +68,7 @@ export const INITIAL_SERVICES: ServicePackage[] = [
     code: '01',
     name: 'Basic Session',
     subtitle: 'Ideal for portraits, engagements, or intimate brand shoots.',
-    price: '$350',
+    price: '750,000 MMK',
     duration: '3 Hours Coverage',
     deliverables: [
       '1 Lead Photographer',
@@ -82,7 +82,7 @@ export const INITIAL_SERVICES: ServicePackage[] = [
     code: '02',
     name: 'Standard Photo & Film',
     subtitle: 'Balanced storytelling for pre-weddings and signature ceremonies.',
-    price: '$850',
+    price: '1,800,000 MMK',
     duration: '6 Hours Coverage',
     deliverables: [
       '1 Photographer + 1 Cinematographer',
@@ -98,7 +98,7 @@ export const INITIAL_SERVICES: ServicePackage[] = [
     code: '03',
     name: 'Full-Day Event',
     subtitle: 'Complete multi-camera coverage for luxury weddings and galas.',
-    price: '$1,600',
+    price: '3,500,000 MMK',
     duration: 'Up to 12 Hours Coverage',
     deliverables: [
       '2 Photographers + 2 Cinematographers',

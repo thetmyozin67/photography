@@ -197,7 +197,7 @@ values
     '01',
     'Basic Session',
     'Ideal for portraits, engagements, or intimate brand shoots.',
-    '$350',
+    '750,000 MMK',
     '3 Hours Coverage',
     '["1 Lead Photographer", "60 Color-Graded High-Res Photos", "1 Location in Yangon", "Private Online Delivery Gallery (7 Days)"]'::jsonb,
     false
@@ -206,7 +206,7 @@ values
     '02',
     'Standard Photo & Film',
     'Balanced storytelling for pre-weddings and signature ceremonies.',
-    '$850',
+    '1,800,000 MMK',
     '6 Hours Coverage',
     '["1 Photographer + 1 Cinematographer", "180 Edited High-Res Photos", "3–4 Minute 4K Highlight Film", "Drone Aerial Shots (Weather Permitting)", "Custom USB & Cloud Archive (14 Days)"]'::jsonb,
     true
@@ -215,7 +215,7 @@ values
     '03',
     'Full-Day Event',
     'Complete multi-camera coverage for luxury weddings and galas.',
-    '$1,600',
+    '3,500,000 MMK',
     'Up to 12 Hours Coverage',
     '["2 Photographers + 2 Cinematographers", "450+ Edited High-Res Photos", "6–8 Minute 4K Feature Film + Teaser Reel", "Licensed Aerial Drone Coverage", "Fine-Art Linen Printed Photo Album", "Express 48-Hour Preview Set (25 Frames)"]'::jsonb,
     false

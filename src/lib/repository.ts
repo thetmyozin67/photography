@@ -17,7 +17,7 @@ const STORAGE_KEYS = {
   media: 'htet_aung_portfolio_media_v1',
   inquiries: 'htet_aung_portfolio_inquiries_v1',
   settings: 'htet_aung_portfolio_settings_v1',
-  services: 'htet_aung_portfolio_services_v1',
+  services: 'htet_aung_portfolio_services_v2',
 };
 
 function readLocal<T>(key: string, fallback: T): T {
@@ -368,6 +368,17 @@ export async function deleteInquiry(id: string): Promise<Inquiry[]> {
 // Services / Packages
 // ---------------------------------------------------------------------------
 
+const LEGACY_USD_TO_MMK: Record<string, string> = {
+  '$350': '750,000 MMK',
+  '$850': '1,800,000 MMK',
+  '$1,600': '3,500,000 MMK',
+};
+
+function normalizePackagePrice(raw: unknown): string {
+  const value = String(raw || '').trim();
+  return LEGACY_USD_TO_MMK[value] || value;
+}
+
 export async function fetchServices(): Promise<ServicePackage[]> {
   if (isSupabaseConfigured && supabase) {
     const { data, error } = await supabase
@@ -381,7 +392,7 @@ export async function fetchServices(): Promise<ServicePackage[]> {
       code: String(row.code || '01'),
       name: String(row.name || ''),
       subtitle: String(row.subtitle || ''),
-      price: String(row.price || ''),
+      price: normalizePackagePrice(row.price),
       duration: String(row.duration || ''),
       deliverables: Array.isArray(row.deliverables)
         ? (row.deliverables as string[])
@@ -390,7 +401,21 @@ export async function fetchServices(): Promise<ServicePackage[]> {
     }));
   }
 
-  return readLocal<ServicePackage[]>(STORAGE_KEYS.services, INITIAL_SERVICES);
+  // Also remove old v1 USD cache if present and normalize any cached values
+  try {
+    window.localStorage.removeItem('htet_aung_portfolio_services_v1');
+  } catch {
+    // ignore
+  }
+
+  const cached = readLocal<ServicePackage[]>(
+    STORAGE_KEYS.services,
+    INITIAL_SERVICES
+  );
+  return cached.map((pkg) => ({
+    ...pkg,
+    price: normalizePackagePrice(pkg.price),
+  }));
 }
 
 // ---------------------------------------------------------------------------
