@@ -1,0 +1,6 @@
+{
+  "name": "Htet Aung Photography & Videography",
+  "description": "Cinematic wedding, portrait, commercial, and event photography and videography showcase with a protected admin studio and Supabase integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
