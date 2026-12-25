@@ -30,7 +30,6 @@ interface PublicSiteProps {
   services: ServicePackage[];
   settings: SiteSettings;
   onInquiryCreated: (inquiry: Inquiry) => void;
-  onNavigateAdmin: () => void;
 }
 
 export function PublicSite({
@@ -38,7 +37,6 @@ export function PublicSite({
   services,
   settings,
   onInquiryCreated,
-  onNavigateAdmin,
 }: PublicSiteProps) {
   const [activeFilter, setActiveFilter] = useState<FilterCategory>('All');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -192,13 +190,6 @@ export function PublicSite({
             >
               About
             </button>
-            <button
-              type="button"
-              onClick={onNavigateAdmin}
-              className="hover:text-[#D4AF6A] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Admin
-            </button>
           </nav>
 
           {/* Zone 3: 1 primary CTA (+ mobile menu trigger on narrow viewports) */}
@@ -239,21 +230,11 @@ export function PublicSite({
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
-                className="block w-full text-left py-2.5 text-base text-[#F4F2EE] hover:text-[#D4AF6A] border-b border-[#1A1A1D] cursor-pointer"
+                className="block w-full text-left py-2.5 text-base text-[#F4F2EE] hover:text-[#D4AF6A] border-b border-[#1A1A1D] last:border-b-0 cursor-pointer"
               >
                 {item.label}
               </button>
             ))}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigateAdmin();
-              }}
-              className="block w-full text-left pt-3 pb-1 text-sm text-[#D4AF6A] cursor-pointer"
-            >
-              Admin Studio Login
-            </button>
           </div>
         )}
       </header>
@@ -968,13 +949,6 @@ export function PublicSite({
               Instagram
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
-            <button
-              type="button"
-              onClick={onNavigateAdmin}
-              className="hover:text-[#D4AF6A] transition-colors cursor-pointer"
-            >
-              Admin Studio
-            </button>
           </div>
         </div>
       </footer>

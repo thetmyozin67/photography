@@ -24,14 +24,13 @@ Open the local URL shown in your terminal (or on mobile via your local network I
   - Tap any photo to open the **Fullscreen Lightbox Viewer** (swipe left/right on mobile, or use `←` / `→` / `ESC` keys on desktop).
   - Tap any video card to open the **Embedded Video Player Modal**.
   - Submit a test booking request from the **Reserve your date** form.
-- **Protected Admin Studio:** `/admin` (click **Admin** in the top navigation bar)
-  - **Demo Email:** `admin@htetaungstudio.com`
-  - **Demo Password:** `demo2026`
+- **Protected Admin Studio:** `/admin` (open `/admin` directly in the browser — hidden from the public client site)
+  - Sign in using your **Supabase Auth** email and password (configured in Steps 2–3 below).
   - Upload photos directly from your **phone gallery** or drag-and-drop on desktop (images are automatically compressed to max `1600px` JPEG for fast mobile loading).
   - Publish a **YouTube / Vimeo link** (recommended for 4K films) or a short **.mp4** clip.
   - Edit captions, pick any photo as your **Homepage Hero Cover**, manage **Booking Inquiries** (`New` → `Contacted` → `Booked` → `Archived`), and update your **Brand Name, Phone, Email, Viber, Telegram, Facebook, Bio & Gear**.
 
-> **Note:** In Demo Mode, uploads and edits are saved in your browser's `localStorage`. You can reset back to the starter gallery anytime using **Reset Demo Data** in the Admin sidebar.
+> **Note:** On the public client site, starter showcase content displays automatically before Supabase keys are connected, while `/admin` login requires Supabase Authentication.
 
 ---
 

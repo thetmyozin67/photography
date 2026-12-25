@@ -162,7 +162,6 @@ export default function App() {
         services={services}
         settings={settings}
         onInquiryCreated={(inq) => setInquiries((prev) => [inq, ...prev])}
-        onNavigateAdmin={() => navigateTo('/admin')}
       />
     </>
   );

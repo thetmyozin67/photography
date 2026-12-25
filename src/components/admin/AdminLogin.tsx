@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { ArrowLeft, Lock } from 'lucide-react';
-import { DEMO_ADMIN_EMAIL, DEMO_ADMIN_PASSWORD } from '../../data/seedData';
 import { signInAdmin, type AuthSession } from '../../lib/repository';
 import { isSupabaseConfigured } from '../../lib/supabase';
 
@@ -15,12 +14,8 @@ export function AdminLogin({
   onAuthenticated,
   onBackToSite,
 }: AdminLoginProps) {
-  const [email, setEmail] = useState(
-    isSupabaseConfigured ? '' : DEMO_ADMIN_EMAIL
-  );
-  const [password, setPassword] = useState(
-    isSupabaseConfigured ? '' : DEMO_ADMIN_PASSWORD
-  );
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -49,9 +44,7 @@ export function AdminLogin({
           <ArrowLeft className="w-4 h-4" />
           Back to Public Site
         </button>
-        <span className="text-xs text-[#8E8A82]">
-          {isSupabaseConfigured ? 'Supabase Auth' : 'Demo LocalStorage Mode'}
-        </span>
+        <span className="text-xs text-[#8E8A82]">Supabase Auth</span>
       </div>
 
       <div className="flex-1 flex items-center justify-center p-5">
@@ -64,8 +57,8 @@ export function AdminLogin({
             Admin Sign In
           </h1>
           <p className="mt-2 text-sm text-[#A19E98]">
-            Manage galleries, publish films, review client bookings, and update
-            settings for {brandName}.
+            Sign in with your Supabase account to manage galleries, videos,
+            booking inquiries, and settings for {brandName}.
           </p>
 
           <form onSubmit={handleSubmit} className="mt-7 space-y-5">
@@ -83,7 +76,7 @@ export function AdminLogin({
                 autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@htetaungstudio.com"
+                placeholder="you@example.com"
                 className="w-full px-4 py-3 text-sm bg-[#09090B] border border-[#26262A] text-[#F4F2EE] placeholder:text-[#5F5D59] focus:outline-none focus:border-[#D4AF6A]"
               />
             </div>
@@ -102,7 +95,7 @@ export function AdminLogin({
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter password"
+                placeholder="Enter your password"
                 className="w-full px-4 py-3 text-sm bg-[#09090B] border border-[#26262A] text-[#F4F2EE] placeholder:text-[#5F5D59] focus:outline-none focus:border-[#D4AF6A]"
               />
             </div>
@@ -115,26 +108,30 @@ export function AdminLogin({
 
             <button
               type="submit"
-              disabled={loading}
-              className="w-full py-3.5 px-4 text-sm font-semibold bg-[#D4AF6A] text-[#0A0908] hover:bg-[#E2C284] disabled:opacity-60 transition-colors cursor-pointer"
+              disabled={loading || !isSupabaseConfigured}
+              className="w-full py-3.5 px-4 text-sm font-semibold bg-[#D4AF6A] text-[#0A0908] hover:bg-[#E2C284] disabled:opacity-50 transition-colors cursor-pointer"
             >
-              {loading ? 'Signing In...' : 'Sign In to Admin Studio'}
+              {loading ? 'Signing In...' : 'Sign In with Supabase'}
             </button>
           </form>
 
           {!isSupabaseConfigured && (
             <div className="mt-7 pt-6 border-t border-[#1E1E21] text-xs text-[#A19E98] space-y-2">
-              <p className="text-[#F4F2EE] font-medium">
-                Demo Mode Login Credentials
+              <p className="text-[#D4AF6A] font-medium">
+                Supabase Connection Required
               </p>
-              <div className="font-mono text-[11px] bg-[#09090B] border border-[#222226] p-3 space-y-1">
-                <div>Email: {DEMO_ADMIN_EMAIL}</div>
-                <div>Password: {DEMO_ADMIN_PASSWORD}</div>
-              </div>
-              <p className="text-[#8E8A82] leading-relaxed">
-                Changes and uploads are saved locally in this browser. Connect
-                Supabase keys in <span className="font-mono">.env</span> for
-                cloud auth and permanent multi-device storage.
+              <p className="leading-relaxed">
+                Admin login uses Supabase Authentication exclusively. Add{' '}
+                <span className="font-mono text-[#F4F2EE]">
+                  VITE_SUPABASE_URL
+                </span>{' '}
+                and{' '}
+                <span className="font-mono text-[#F4F2EE]">
+                  VITE_SUPABASE_ANON_KEY
+                </span>{' '}
+                to your <span className="font-mono text-[#F4F2EE]">.env</span>{' '}
+                file, then create an admin user under Supabase Authentication →
+                Users.
               </p>
             </div>
           )}

@@ -1,6 +1,4 @@
 import {
-  DEMO_ADMIN_EMAIL,
-  DEMO_ADMIN_PASSWORD,
   INITIAL_INQUIRIES,
   INITIAL_MEDIA,
   INITIAL_SERVICES,
@@ -20,7 +18,6 @@ const STORAGE_KEYS = {
   inquiries: 'htet_aung_portfolio_inquiries_v1',
   settings: 'htet_aung_portfolio_settings_v1',
   services: 'htet_aung_portfolio_services_v1',
-  demoSession: 'htet_aung_demo_admin_session_v1',
 };
 
 function readLocal<T>(key: string, fallback: T): T {
@@ -48,65 +45,49 @@ function makeId(prefix: string): string {
 }
 
 // ---------------------------------------------------------------------------
-// Auth
+// Auth (Supabase Auth Only)
 // ---------------------------------------------------------------------------
 
 export interface AuthSession {
   email: string;
-  mode: 'supabase' | 'demo';
+  mode: 'supabase';
 }
 
 export async function getCurrentSession(): Promise<AuthSession | null> {
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.auth.getSession();
-    if (error || !data.session?.user?.email) return null;
-    return { email: data.session.user.email, mode: 'supabase' };
+  if (!isSupabaseConfigured || !supabase) {
+    return null;
   }
-  const saved = readLocal<AuthSession | null>(STORAGE_KEYS.demoSession, null);
-  return saved;
+  const { data, error } = await supabase.auth.getSession();
+  if (error || !data.session?.user?.email) return null;
+  return { email: data.session.user.email, mode: 'supabase' };
 }
 
 export async function signInAdmin(
   email: string,
   password: string
 ): Promise<AuthSession> {
+  if (!isSupabaseConfigured || !supabase) {
+    throw new Error(
+      'Supabase is not configured yet. Please add VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY to your .env file.'
+    );
+  }
+
   const cleanEmail = email.trim().toLowerCase();
-
-  if (isSupabaseConfigured && supabase) {
-    const { data, error } = await supabase.auth.signInWithPassword({
-      email: cleanEmail,
-      password,
-    });
-    if (error || !data.user?.email) {
-      throw new Error(error?.message || 'Invalid Supabase login credentials.');
-    }
-    return { email: data.user.email, mode: 'supabase' };
+  const { data, error } = await supabase.auth.signInWithPassword({
+    email: cleanEmail,
+    password,
+  });
+  if (error || !data.user?.email) {
+    throw new Error(error?.message || 'Invalid Supabase login credentials.');
   }
-
-  if (
-    cleanEmail === DEMO_ADMIN_EMAIL &&
-    password === DEMO_ADMIN_PASSWORD
-  ) {
-    const session: AuthSession = { email: cleanEmail, mode: 'demo' };
-    writeLocal(STORAGE_KEYS.demoSession, session);
-    return session;
-  }
-
-  throw new Error(
-    `Invalid Demo credentials. Use ${DEMO_ADMIN_EMAIL} / ${DEMO_ADMIN_PASSWORD}.`
-  );
+  return { email: data.user.email, mode: 'supabase' };
 }
 
 export async function signOutAdmin(): Promise<void> {
-  if (isSupabaseConfigured && supabase) {
-    await supabase.auth.signOut();
+  if (!isSupabaseConfigured || !supabase) {
     return;
   }
-  try {
-    window.localStorage.removeItem(STORAGE_KEYS.demoSession);
-  } catch {
-    // ignore
-  }
+  await supabase.auth.signOut();
 }
 
 // ---------------------------------------------------------------------------

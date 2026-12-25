@@ -283,5 +283,3 @@ export const INITIAL_INQUIRIES: Inquiry[] = [
   },
 ];
 
-export const DEMO_ADMIN_EMAIL = 'admin@htetaungstudio.com';
-export const DEMO_ADMIN_PASSWORD = 'demo2026';
